@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطة صوم الميلاد — ٦ أسابيع × ٥ أصحاحات</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee; --surface:#ffffff; --ink:#1d2340; --muted:#5d6482; --line:#dcd8cb;
+  --accent:#1f3a8a; --gold:#b8861b; --done:#e8efe3; --done-ink:#2f5d2a; --accent-ink:#ffffff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10152b; --surface:#1a2142; --ink:#eceaf5; --muted:#a2a8c6; --line:#2d365f;
+    --accent:#8fa8ff; --gold:#e5b84a; --done:#1d3a2b; --done-ink:#a7e0a0; --accent-ink:#10152b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10152b; --surface:#1a2142; --ink:#eceaf5; --muted:#a2a8c6; --line:#2d365f;
+  --accent:#8fa8ff; --gold:#e5b84a; --done:#1d3a2b; --done-ink:#a7e0a0; --accent-ink:#10152b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{padding:28px 0 8px;text-align:center}
+.star{font-size:34px;color:var(--gold);line-height:1}
+h1{font-family:"Amiri","Traditional Arabic",serif;font-size:clamp(30px,7vw,46px);margin:6px 0 4px;line-height:1.3}
+.sub{color:var(--muted);margin:0 0 18px}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.progress-top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;
+  padding:8px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab .ck{color:var(--gold);margin-inline-start:4px}
+.tab[aria-selected="true"] .ck{color:inherit}
+.week-head{margin:18px 0 12px}
+.week-head h2{font-family:"Amiri",serif;font-size:28px;margin:0}
+.week-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.day{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:background .2s}
+.day:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.day input{width:24px;height:24px;margin:4px 0 0;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
+.day .t{flex:1;min-width:0}
+.day .d{font-size:13px;color:var(--muted)}
+.now{background:var(--gold);color:#fff;border-radius:99px;padding:0 8px;font-size:12px;margin-inline-start:6px}
+.day .c{font-family:"Amiri",serif;font-size:24px;font-weight:700;line-height:1.35}
+.day .w{font-size:15px}
+.day .h{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}
+.day .h a{color:var(--accent);font-weight:600}
+.day .h small{display:block;color:var(--muted);font-size:12px;margin-inline-start:26px}
+.day .hy{display:block;margin-bottom:6px}
+.day.done{background:var(--done)}
+.day.done .c{color:var(--done-ink);text-decoration:line-through;text-decoration-thickness:1px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 18px;border-radius:10px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+h3{font-family:"Amiri",serif;font-size:26px;margin:36px 0 10px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 16px;margin-bottom:10px;display:flex;gap:12px}
+.steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.steps b{display:block}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;justify-content:center}
+@media print{.tabs,.nav,.foot{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="star" aria-hidden="true">✦</div>
+  <h1>صوم الميلاد</h1>
+  <p class="sub">٦ أسابيع · ٥ أصحاحات كاملة كل أسبوع · ترنيمتان أو ٣ كل يوم</p>
+  <div class="progress">
+    <div class="progress-top"><span>تقدمك</span><span id="pct">٠٪</span></div>
+    <div class="bar" role="progressbar" aria-label="تقدم الخطة"><i id="fill"></i></div>
+  </div>
+</header>
+
+<div class="tabs" id="tabs" role="tablist"></div>
+<section id="week" aria-live="polite"></section>
+<div class="nav">
+  <button class="btn" id="next">الأسبوع التالي ←</button>
+  <button class="btn" id="prev">→ الأسبوع السابق</button>
+</div>
+
+<h3>طريقة دراسة الأصحاح الكامل</h3>
+<ol class="steps">
+  <li><div><b>اقرأه كاملًا</b>مرة واحدة بهدوء من غير توقف، وخذ الانطباع العام.</div></li>
+  <li><div><b>اقرأه تاني وقسّمه لأجزاء</b>لاحظ: مين الشخصيات؟ إيه الأحداث؟ إيه التعاليم؟</div></li>
+  <li><div><b>اسأل</b>ماذا يعلن هذا الأصحاح عن الله؟ عن المسيح؟ عن الإنسان؟ عن الخلاص؟</div></li>
+  <li><div><b>اختم بصلاة</b>حوّل ما تعلمته لكلام مع الله، واكتب في مفكرتك أهم آية لمستك.</div></li>
+</ol>
+
+<div class="foot">
+  <button class="btn" id="theme">تبديل الوضع الليلي</button>
+  <button class="btn" id="reset">مسح التقدم</button>
+</div>
+</div>
+
+<script>
+const WEEKS=[
+{t:"وعد الله بالخلاص",e:"🌱",d:[
+["تكوين 3","سقوط الإنسان وأول بشارة بالمخلّص (نسل المرأة)"],
+["تكوين 12","دعوة إبراهيم ووعد الله ببركة كل الأمم"],
+["مزمور 2","المسيح ابن الله وملكه على الأمم"],
+["مزمور 22","نبوة آلام الصليب بكل تفاصيلها"],
+["مزمور 72","مملكة المسيح العادلة والأبدية"]]},
+{t:"نبوات إشعياء عن المسيح",e:"👑",d:[
+["إشعياء 7","آية عمانوئيل — «الله معنا»"],
+["إشعياء 9","النور في الظلمة والولد العجيب"],
+["إشعياء 11","الغصن من يسّى ومملكة السلام"],
+["إشعياء 40","تعزية الشعب وصوت الصارخ في البرية"],
+["إشعياء 53","الرجل المجروح لأجل خطايانا — قلب الفداء"]]},
+{t:"نبوات الأنبياء",e:"🕊️",d:[
+["ميخا 5","نبوة بيت لحم والراعي العظيم"],
+["إرميا 23","الملك البار «الرب برنا»"],
+["إرميا 31","وعد العهد الجديد المكتوب على القلب"],
+["زكريا 9","الملك الوديع الداخل على أتان"],
+["ملاخي 3","مجيء ملاك العهد إلى هيكله"]]},
+{t:"البشارة والاستعداد",e:"🤰",d:[
+["لوقا 1","بشارة زكريا ومريم وتسبحة مريم"],
+["متى 1","نسب المسيح وحلم يوسف واسم يسوع"],
+["مزمور 45","العريس الملكي وعرس المسيح"],
+["مزمور 89","عهد داود ووعد الله بالابن الأزلي"],
+["مزمور 110","المسيح الكاهن والملك إلى الأبد"]]},
+{t:"قصة الميلاد",e:"✨",d:[
+["لوقا 2","الميلاد والرعاة والملائكة وتقديم الطفل في الهيكل"],
+["متى 2","زيارة المجوس والهروب إلى مصر"],
+["يوحنا 1","الكلمة صار جسدًا — سر التجسد"],
+["غلاطية 4","«لما جاء ملء الزمان أرسل الله ابنه»"],
+["فيلبي 2","إفراغ المسيح نفسه وأخذه صورة عبد"]]},
+{t:"سر التجسد والفداء",e:"💖",d:[
+["عبرانيين 1","المسيح أعظم من الملائكة — بهاء مجد الله"],
+["عبرانيين 2","لماذا كان لابد أن يتجسد ويشاركنا الطبيعة البشرية"],
+["رومية 8","لا شيء يفصلنا عن محبة الله في المسيح"],
+["كولوسي 1","المسيح صورة الله غير المنظور ورأس كل شيء"],
+["رؤيا 21","السماء الجديدة — اكتمال قصة الخلاص"]]}
+];
+const HYMNS=[[[["صوت من القديم", "ألبوم الميلاد القديم"], ["من بعد سنين", "ألبوم الميلاد القديم"]], [["منذ القديم", "ألبوم الميلاد القديم"], ["فاتت سنة من عمري", "ألبوم نجمة وشجرة / Christmas Songs"]], [["لولا الميلاد", "ألبوم يوم ميلاد ملكنا"], ["في عيدك المجيد", "ترانيم إضافية"]], [["هل جئت يا ربي سيدي", "ألبوم الميلاد القديم"], ["عيد ميلاد سعيد", "ألبوم نجمة وشجرة / Christmas Songs"]], [["في كل عيد ميلاد", "ألبوم الميلاد القديم"], ["كان يوم سعيد", "ألبوم نجمة وشجرة / Christmas Songs"]]], [[["بيتك في قلوبنا – Long Time Ago", "ترانيم إضافية"], ["ولد اليوم طفلًا", "ألبوم نجمة وشجرة / Christmas Songs"]], [["هللويا النور أتى", "ألبوم يوم ميلاد ملكنا"], ["أيها الطفل", "ألبوم نجمة وشجرة / Christmas Songs"]], [["يسوع اسمه عجيب", "ترانيم إضافية"], ["سلام لكل الناس", "ألبوم نجمة وشجرة / Christmas Songs"]], [["هل كنت تعلمين", "ترانيم إضافية"], ["من بعد سنين", "ألبوم الميلاد القديم"]], [["يسوعي أشكرك يا ربي", "ألبوم يوم ميلاد ملكنا"], ["حبك بيحير", "ألبوم نجمة وشجرة / Christmas Songs"]]], [[["يسوع يا طفل بيت لحم", "ألبوم يوم ميلاد ملكنا"], ["في مذود البقر", "ألبوم نجمة وشجرة / Christmas Songs"]], [["يسوع بشكرك", "ألبوم الميلاد القديم"], ["هل كنت تعلمين", "ترانيم إضافية"]], [["هادئًا وديعًا يا يسوع", "ألبوم الميلاد القديم"], ["أيها الطفل", "ألبوم نجمة وشجرة / Christmas Songs"]], [["فكرت أروح المذود", "ألبوم الميلاد القديم"], ["الطبال الصغير", "ألبوم نجمة وشجرة / Christmas Songs"]], [["حكايتنا دي", "ألبوم يوم ميلاد ملكنا"], ["غنوا افرحوا", "ألبوم نجمة وشجرة / Christmas Songs"]]], [[["طوباكي مريم العذراء", "ألبوم يوم ميلاد ملكنا"], ["هل كنت تعلمين", "ترانيم إضافية"], ["فكرت أروح المذود", "ألبوم الميلاد القديم"]], [["يسوعي ميلادك", "ألبوم يوم ميلاد ملكنا"], ["ولد اليوم طفلًا", "ألبوم نجمة وشجرة / Christmas Songs"], ["أيها الطفل", "ألبوم نجمة وشجرة / Christmas Songs"]], [["يا ليلتان – Ya Laylatan", "Rise Christmas Acapella"], ["في عيدك المجيد", "ترانيم إضافية"], ["حبك بيحير", "ألبوم نجمة وشجرة / Christmas Songs"]], [["أيا مؤمنون – O Come All Ye Faithful", "ترانيم إضافية"], ["غنوا افرحوا", "ألبوم نجمة وشجرة / Christmas Songs"], ["كان يوم سعيد", "ألبوم نجمة وشجرة / Christmas Songs"]], [["يوم ميلاد مليكنا", "ألبوم يوم ميلاد ملكنا"], ["عيد ميلاد سعيد", "ألبوم نجمة وشجرة / Christmas Songs"], ["سلام لكل الناس", "ألبوم نجمة وشجرة / Christmas Songs"]]], [[["في الليل الساكت", "ألبوم يوم ميلاد ملكنا"], ["في مذود البقر", "ألبوم نجمة وشجرة / Christmas Songs"], ["يا ليلتان – Ya Laylatan", "Rise Christmas Acapella"]], [["مولود صغير", "ألبوم يوم ميلاد ملكنا"], ["أيها الطفل", "ألبوم نجمة وشجرة / Christmas Songs"], ["يسوع يا طفل بيت لحم", "ألبوم يوم ميلاد ملكنا"]], [["Gloria – مجد في الأعالي", "ترانيم إضافية"], ["ولد اليوم طفلًا", "ألبوم نجمة وشجرة / Christmas Songs"], ["أيا مؤمنون – O Come All Ye Faithful", "ترانيم إضافية"]], [["نجمة وشجرة", "Rise Christmas Acapella"], ["الطبال الصغير", "ألبوم نجمة وشجرة / Christmas Songs"], ["هادئًا وديعًا يا يسوع", "ألبوم الميلاد القديم"]], [["ميدلي ترانيم كريسماس", "ألبوم يوم ميلاد ملكنا"], ["غنوا افرحوا", "ألبوم نجمة وشجرة / Christmas Songs"], ["طوباكي مريم العذراء", "ألبوم يوم ميلاد ملكنا"]]], [[["دقت أجراس", "ألبوم يوم ميلاد ملكنا"], ["دقوا الأجراس", "ألبوم نجمة وشجرة / Christmas Songs"], ["بابا نويل شرف", "ألبوم نجمة وشجرة / Christmas Songs"]], [["دوي دوي يا أجراس", "ألبوم الميلاد القديم"], ["كان يوم سعيد", "ألبوم نجمة وشجرة / Christmas Songs"], ["عيد ميلاد سعيد", "ألبوم نجمة وشجرة / Christmas Songs"]], [["دقت أجراس – Better Life Juniors", "Rise Christmas Acapella"], ["الطبال الصغير", "ألبوم نجمة وشجرة / Christmas Songs"], ["سلام لكل الناس", "ألبوم نجمة وشجرة / Christmas Songs"]], [["Carol of the Bells", "ترانيم إضافية"], ["حبك بيحير", "ألبوم نجمة وشجرة / Christmas Songs"], ["يسوع اسمه عجيب", "ترانيم إضافية"]], [["ميدلي كريسماس الرسمي 2020", "ترانيم إضافية"], ["في عيدك المجيد", "ترانيم إضافية"], ["هللويا النور أتى", "ألبوم يوم ميلاد ملكنا"]]]];
+const START=new Date(2026,11,3);
+const fmt=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const dayDate=n=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+n);
+const sameDay=(a,b)=>a.toDateString()===b.toDateString();
+const ORD=["الأول","الثاني","الثالث","الرابع","الخامس","السادس"];
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const KEY="christmas-fast-plan-v1";
+let done={},cur=0;
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){done={};}
+try{cur=parseInt(localStorage.getItem(KEY+"-w")||"0",10)||0;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+"-w",cur);}catch(e){}};
+const $=id=>document.getElementById(id);
+const weekCount=w=>WEEKS[w].d.filter((_,i)=>done[w+"-"+i]).length;
+
+function render(){
+  $("tabs").innerHTML=WEEKS.map((w,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-w="${i}">الأسبوع ${AR(i+1)}${weekCount(i)===5?'<span class="ck">✓</span>':''}</button>`).join("");
+  const w=WEEKS[cur];
+  $("week").innerHTML=`<div class="week-head"><h2>الأسبوع ${ORD[cur]}: ${w.t} ${w.e}</h2><p>${new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long"}).format(dayDate(cur*5))} – ${new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long"}).format(dayDate(cur*5+4))} · أنجزت ${AR(weekCount(cur))} من ٥ أيام</p></div>`+
+  w.d.map((x,i)=>`<label class="day ${done[cur+"-"+i]?"done":""}"><input type="checkbox" data-i="${i}" ${done[cur+"-"+i]?"checked":""}><span class="t"><span class="d">اليوم ${AR(i+1)} · ${fmt.format(dayDate(cur*5+i))}${sameDay(dayDate(cur*5+i),new Date())?' <b class="now">اليوم</b>':""}</span><span class="c" style="display:block">${x[0]}</span><span class="w">${x[1]}</span><span class="h">${HYMNS[cur][i].map(h=>`<span class="hy">🎵 <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(h[0]+" ترنيمة")}" target="_blank" rel="noopener">${h[0]}</a><small>${h[1]}</small></span>`).join("")}</span></span></label>`).join("");
+  $("prev").disabled=cur===0;$("next").disabled=cur===5;
+  const total=Object.values(done).filter(Boolean).length,p=Math.round(total/30*100);
+  $("pct").textContent=`${AR(total)} من ٣٠ يوم · ${AR(p)}٪`;
+  $("fill").style.width=p+"%";
+  $("fill").parentElement.setAttribute("aria-valuenow",p);
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=+b.dataset.w;save();render();}});
+$("week").addEventListener("change",e=>{if(e.target.dataset.i!==undefined){done[cur+"-"+e.target.dataset.i]=e.target.checked;save();render();}});
+$("prev").onclick=()=>{if(cur>0){cur--;save();render();scrollTo({top:0,behavior:"smooth"});}};
+$("next").onclick=()=>{if(cur<5){cur++;save();render();scrollTo({top:0,behavior:"smooth"});}};
+$("reset").onclick=()=>{if(confirm("متأكد إنك عايز تمسح كل التقدم؟")){done={};cur=0;save();render();}};
+$("theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark";};
+render();
+</script>
+</body>
+</html>
